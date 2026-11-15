@@ -569,6 +569,8 @@ body.nm-on #view-nmorder.active{display:flex}
 .nm-it span{display:block;font-size:13px;color:#5d6a82;margin-top:2px}
 .nm-it .nm-tag,.nm-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:#e6ecf5;color:#1B3254;margin-right:6px;vertical-align:2px}
 .nm-x{width:34px;height:34px;border-radius:8px;border:1px solid #e6eaf0;background:#fff;color:#5d6a82;font-size:16px;flex:none}
+.nm-cur{border:1.5px dashed #1B3254;background:#f7f9fc}
+.nm-cur em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1B3254;margin-bottom:3px}
 .nm-empty{color:#5d6a82;font-size:14px;text-align:center;padding:24px 8px}
 .nm-tf{padding:12px 16px 16px;border-top:1px solid #e6eaf0;display:flex;flex-direction:column;gap:8px}
 .nm-tf .nm-pri{width:100%}
@@ -2238,6 +2240,13 @@ function nmGroupSub(items){
   const parts=[];items.forEach(i=>{if(i.f)parts.push(nmFlavorLine(i,false));else if(i.x)parts.push(esc(i.name));});
   return parts.join(" · ")||"No flavors or extras";
 }
+function nmCurrentCard(){
+  const s=nm;if(!s.drink)return "";
+  const g=nmBuildGroup();
+  const title=g?nmGroupTitle(g.items):`${esc(s.drink.it.n)} ★`;
+  const sub=g?nmGroupSub(g.items):"Pick Hot, Iced or Frozen on the card";
+  return `<div class="nm-it nm-cur"><div class="w"><em>Making now · drink ${s.ticket.length+1}</em><b>${title}</b><span>${sub}</span></div><button type="button" class="nm-x" aria-label="Cancel this drink" onclick="nmPickTemp(null)">✕</button></div>`;
+}
 function nmTile(t){const [k,title,sub]=t,[bg,st,path]=NM_ICON[k];
   return `<button type="button" class="nm-tile${nm.temp===k?" on":""}" onclick="nmPickTemp('${k}')"><span class="nm-ic" style="background:${bg}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${st}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span><span><span class="nm-tt">${title}</span><span class="nm-ts">${sub}</span></span></button>`;}
 function nmRender(){
@@ -2278,9 +2287,9 @@ function nmRender(){
   tk.innerHTML=`<div class="nm-th"><h2>Order <span>#${loadNextNum()}</span></h2>
     <input class="nm-name" id="nm-name" type="text" placeholder="Name for the label (optional)" autocomplete="off" autocorrect="off" value="${esc(nm.name).replace(/"/g,"&quot;")}" oninput="nm.name=this.value">
     <div class="nm-pills">${[["Member","Member"],["Guest","Guest"],["ToGo","To go"]].map(([k,l])=>`<button type="button" class="nm-pill${nm.type===k?" on":""}" onclick="nmSetType('${k}')">${l}</button>`).join("")}</div></div>
-    <div class="nm-items">${nm.ticket.length?nm.ticket.map((t,k)=>`<div class="nm-it"><div class="w"><b>${nmGroupTitle(t.items)}</b><span>${nmGroupSub(t.items)}</span></div><button type="button" class="nm-x" aria-label="Remove" onclick="nmRemove(${k})">✕</button></div>`).join(""):`<div class="nm-empty">${s.drink?"Tap “Add to order”, or print now — the drink you’re building is included.":"Pick Hot, Iced, Frozen or Specials to start."}</div>`}</div>
+    <div class="nm-items">${nm.ticket.map((t,k)=>`<div class="nm-it"><div class="w"><b>${nmGroupTitle(t.items)}</b><span>${nmGroupSub(t.items)}</span></div><button type="button" class="nm-x" aria-label="Remove" onclick="nmRemove(${k})">✕</button></div>`).join("")}${nmCurrentCard()}${!nm.ticket.length&&!s.drink?`<div class="nm-empty">Pick Hot, Iced, Frozen or Specials to start.</div>`:""}</div>
     <div class="nm-tf"><button type="button" class="nm-pri" ${n?"":"disabled"} onclick="nmComplete(true)">Print label${n>1?"s":""} &amp; complete</button>
-    <div class="row"><button type="button" class="nm-sec" ${n?"":"disabled"} onclick="nmComplete(false)">No label — complete</button><button type="button" class="nm-sec" onclick="nmClear()">Clear</button></div></div>`;
+    <div class="row"><button type="button" class="nm-sec" ${n?"":"disabled"} onclick="nmComplete(false)">Skip label</button><button type="button" class="nm-sec" onclick="nmClear()">Clear</button></div></div>`;
 }
 
 // ── label (DYMO 30857, one per drink) ──
