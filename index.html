@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Motivational Mug · DELC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
@@ -487,6 +488,129 @@ select option[value=""]{color:#C8A882}
 .co-history-table td{padding:7px 8px;border-bottom:1px solid var(--border);color:var(--cream-dim)}
 .co-history-table tr:last-child td{border-bottom:none}
 
+
+/* ── delcMUG new order screen (per-iPad switch) ─────────────────────────── */
+#nm-head,#view-nmorder{display:none}
+body.nm-on .app>.header,body.nm-on .verse-banner{display:none!important}
+body.nm-on #nm-head{display:flex}
+body.nm-on #view-nmorder.active{display:flex}
+.nm,.nm *{box-sizing:border-box}
+.nm{color-scheme:light;font-family:Figtree,"Segoe UI",-apple-system,sans-serif;letter-spacing:0;color:#18233a}
+.nm button{font-family:inherit;cursor:pointer;letter-spacing:0}
+#nm-head{height:64px;flex:none;background:#1B3254;align-items:center;gap:18px;padding:0 20px;position:relative;z-index:20}
+.nm-word{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:26px;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.nm-word span{color:#84c225}
+.nm-tabs{display:flex;gap:2px;align-self:stretch;align-items:flex-end}
+.nm-tab{min-height:44px;padding:0 14px;border:0!important;border-bottom:3px solid transparent!important;background:none!important;color:rgba(255,255,255,.75)!important;font-size:15px;font-weight:600;border-radius:0!important;box-shadow:none!important}
+.nm-tab.on{color:#fff!important;border-bottom-color:#84c225!important}
+.nm-stats{display:flex;gap:18px;color:#fff;font-size:13px;margin-left:auto}
+.nm-stats b{display:block;font-size:18px;text-align:right}
+.nm-stats span{opacity:.8}
+.nm-hbtn{min-height:40px;padding:0 14px;border-radius:10px!important;border:0!important;background:rgba(255,255,255,.12)!important;color:#fff!important;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.nm-hbtn:hover{background:rgba(255,255,255,.2)!important}
+#view-nmorder{flex:1;min-height:0;background:#f4f6fa}
+.nm-wrap{flex:1;display:flex;min-height:0;width:100%}
+.nm-main{flex:1;min-width:0;overflow:auto;padding:16px 20px 0;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
+.nm-step{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5d6a82;margin-bottom:8px}
+.nm-step small{text-transform:none;letter-spacing:0;font-weight:500;font-size:13px;margin-left:8px}
+.nm-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nm-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:2px solid #dbe1ea;background:#fff;color:#1B3254;text-align:left;min-height:80px}
+.nm-tile:hover{border-color:#1B3254}
+.nm-tile.on{background:#1B3254;border-color:#1B3254;color:#fff}
+.nm-ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+.nm-tile.on .nm-ic{background:rgba(255,255,255,.14)!important}
+.nm-tile.on .nm-ic svg{stroke:#fff}
+.nm-tt{display:block;font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;font-size:22px;letter-spacing:.04em;line-height:1}
+.nm-ts{display:block;font-size:13px;opacity:.8;margin-top:4px}
+.nm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.nm-fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.nm-drink{min-height:52px;padding:8px 12px;border-radius:12px;border:1.5px solid #dbe1ea;background:#fff;color:#18233a;font-size:15px;font-weight:600;text-align:left}
+.nm-drink:hover{border-color:#1B3254}
+.nm-drink.on{background:#e6ecf5;border-color:#1B3254;color:#1B3254;box-shadow:inset 0 0 0 1px #1B3254}
+.nm-fl{min-height:46px;padding:6px 10px;border-radius:999px;border:1.5px solid #dbe1ea;background:#fff;color:#18233a;font-size:14px;font-weight:500;text-align:center;line-height:1.15}
+.nm-fl:hover{border-color:#1B3254}
+.nm-fl.on{background:#1B3254;border-color:#1B3254;color:#fff;font-weight:600}
+.nm-fl.star{border-color:#e7b6d2}
+.nm-fl.star.on{background:#B83280;border-color:#B83280}
+.nm-fl i{display:block;font-style:normal;font-size:12px;font-weight:600;opacity:.75;margin-top:1px}
+.nm-exs{display:flex;flex-wrap:wrap;gap:8px}
+.nm-ex{min-height:46px;padding:6px 16px;border-radius:999px;border:1.5px solid #dbe1ea;background:#fff;color:#18233a;font-size:14px;font-weight:600}
+.nm-ex.on{background:#1B3254;border-color:#1B3254;color:#fff}
+.nm-sps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.nm-sp{border:1.5px solid #dbe1ea;background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.nm-sp.on{border-color:#1B3254;box-shadow:inset 0 0 0 1px #1B3254;background:#f7f9fc}
+.nm-spn{border:0;background:none;padding:0;text-align:left;color:#18233a}
+.nm-spn b{display:block;font-size:16px;font-weight:800}
+.nm-spn span{display:block;font-size:13px;color:#5d6a82;margin-top:3px;line-height:1.3}
+.nm-spts{display:flex;gap:6px}
+.nm-spt{min-height:42px;flex:1;border-radius:10px;border:1.5px solid #dbe1ea;background:#fff;color:#18233a;font-size:14px;font-weight:700}
+.nm-spt.on{background:#1B3254;border-color:#1B3254;color:#fff}
+.nm-hint{font-size:13px;color:#5d6a82;background:#fff;border:1px dashed #c6cfdc;border-radius:12px;padding:10px 12px}
+.nm-bar{position:sticky;bottom:0;margin:0 -20px;padding:12px 20px;background:#fff;border-top:1px solid #dbe1ea;display:flex;align-items:center;gap:14px;margin-top:auto}
+.nm-bar .w{flex:1;min-width:0}
+.nm-bar b{display:block;font-size:17px}
+.nm-bar span{display:block;font-size:13px;color:#5d6a82;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-pri{min-height:48px;padding:0 20px;border-radius:12px;border:0;background:#1B3254;color:#fff;font-size:16px;font-weight:700}
+.nm-pri:disabled{opacity:.4;cursor:default}
+.nm-sec{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #c6cfdc;background:#fff;color:#1B3254;font-size:15px;font-weight:600}
+.nm-ticket{width:310px;flex:none;background:#fff;border-left:1px solid #dbe1ea;display:flex;flex-direction:column;min-height:0}
+.nm-th{padding:14px 16px 12px;border-bottom:1px solid #e6eaf0}
+.nm-th h2{margin:0 0 10px;font-size:18px;font-weight:800;color:#1B3254;display:flex;justify-content:space-between;align-items:baseline}
+.nm-th h2 span{font-size:14px;color:#5d6a82;font-weight:600}
+.nm-name{width:100%;min-height:44px;border-radius:10px;border:1.5px solid #c6cfdc;padding:0 12px;font-size:16px;font-family:inherit;color:#18233a;background:#fff}
+.nm-name:focus{outline:none;border-color:#1B3254;box-shadow:0 0 0 3px rgba(27,50,84,.15)}
+.nm-pills{display:flex;gap:6px;margin-top:8px}
+.nm-pill{flex:1;min-height:40px;border-radius:10px;border:1.5px solid #dbe1ea;background:#fff;color:#18233a;font-size:14px;font-weight:600}
+.nm-pill.on{background:#1B3254;border-color:#1B3254;color:#fff}
+.nm-items{flex:1;overflow:auto;padding:10px 16px;display:flex;flex-direction:column;gap:8px}
+.nm-it{border:1px solid #e6eaf0;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.nm-it .w{flex:1;min-width:0}
+.nm-it b{display:block;font-size:15px}
+.nm-it span{display:block;font-size:13px;color:#5d6a82;margin-top:2px}
+.nm-it .nm-tag,.nm-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px;background:#e6ecf5;color:#1B3254;margin-right:6px;vertical-align:2px}
+.nm-x{width:34px;height:34px;border-radius:8px;border:1px solid #e6eaf0;background:#fff;color:#5d6a82;font-size:16px;flex:none}
+.nm-empty{color:#5d6a82;font-size:14px;text-align:center;padding:24px 8px}
+.nm-tf{padding:12px 16px 16px;border-top:1px solid #e6eaf0;display:flex;flex-direction:column;gap:8px}
+.nm-tf .nm-pri{width:100%}
+.nm-tf .row{display:flex;gap:8px}
+.nm-tf .row .nm-sec{flex:1}
+.nm-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1B3254;color:#fff;padding:14px 20px;border-radius:14px;font-size:16px;font-weight:600;z-index:3000;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:Figtree,sans-serif}
+.nm-try{border-radius:980px!important;border:1px solid rgba(132,194,37,.6)!important;background:rgba(132,194,37,.14)!important;color:#cfe8a6!important;padding:8px 14px;font-weight:600;font-size:.85rem;cursor:pointer;white-space:nowrap}
+#ei-sp{display:none;margin-top:14px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface2)}
+#ei-sp label{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:.9rem;color:var(--cream);cursor:pointer}
+#ei-sp .r{margin-top:8px}
+#nm-print{display:none}
+@media (max-width:820px){
+  .nm-wrap{flex-direction:column;overflow:auto}
+  .nm-main{overflow:visible;flex:none}
+  .nm-ticket{width:auto;border-left:0;border-top:1px solid #dbe1ea}
+  .nm-items{overflow:visible}
+  .nm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nm-stats{display:none}
+  .nm-tab{padding:0 9px;font-size:14px}
+  #nm-head{gap:10px;padding:0 12px}
+  .nm-word{font-size:22px}
+}
+@media print{
+  html.nm-printing,html.nm-printing body{height:auto!important;width:4in!important;overflow:visible!important;background:#fff!important}
+  html.nm-printing body>*{display:none!important}
+  html.nm-printing #print-label{display:none!important}
+  html.nm-printing #nm-print{display:block!important;visibility:visible!important;position:static!important}
+  html.nm-printing #nm-print *{visibility:visible!important}
+  .nml{width:4in;height:2.3125in;box-sizing:border-box;padding:.08in .12in .06in .22in;page-break-after:always;break-after:page;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#000;background:#fff;overflow:hidden}
+  .nml:last-child{page-break-after:auto;break-after:auto}
+  .nml-main{flex:1;display:flex;gap:.08in;min-height:0}
+  .nml-left{flex:1;min-width:0;overflow:hidden}
+  .nml-name{font-size:15pt;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nml-drink{display:flex;align-items:center;gap:5pt;flex-wrap:wrap;font-size:14pt;font-weight:700;line-height:1.1;margin:2pt 0 3pt}
+  .nml-tag{background:#000!important;color:#fff!important;font-size:8pt;font-weight:700;padding:1pt 4pt;border-radius:2pt;letter-spacing:.06em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .nml-sp{border:1pt solid #000;font-size:7.5pt;padding:0 3pt;border-radius:2pt}
+  .nml-lines{font-size:11pt;line-height:1.3}
+  .nml-s .nml-lines{font-size:9.5pt;line-height:1.22}
+  .nml-xs .nml-lines{font-size:8.5pt;line-height:1.18;columns:2;column-gap:.1in}
+  .nml-logo{width:.6in;height:.6in;object-fit:contain;flex:none}
+  .nml-foot{display:flex;justify-content:space-between;border-top:.75pt solid #000;padding-top:2pt;font-size:8pt}
+}
 </style>
 <script src="https://delcdata.github.io/DELCAppsHub/shared-auth.js"></script>
 </head>
@@ -780,6 +904,13 @@ select option[value=""]{color:#C8A882}
         <label class="edit-field-label">Unit (optional)</label>
         <input class="edit-field" id="ei-unit" type="text" placeholder="pump, oz, scoop…">
       </div>
+    </div>
+    <div id="ei-sp">
+      <div class="edit-field-label" style="margin:0 0 6px">New order screen</div>
+      <label><input type="checkbox" id="ei-on"> On the new order screen (this month’s special)</label>
+      <div class="r"><span style="font-size:.85rem;color:var(--muted);margin-right:10px">Comes</span><label><input type="checkbox" id="ei-t-Hot"> Hot</label><label><input type="checkbox" id="ei-t-Iced"> Iced</label><label><input type="checkbox" id="ei-t-Frozen"> Frozen</label></div>
+      <div class="r"><span style="font-size:.85rem;color:var(--muted);margin-right:10px">It is</span><select class="edit-field" id="ei-kind" style="width:auto;display:inline-block;margin:0;padding:6px 10px"><option value="drink">A drink of its own (Specials button)</option><option value="flavor">A flavor added to a drink (shows with Flavors)</option></select></div>
+      <div style="font-size:.75rem;color:var(--muted);margin-top:8px">Leave all of “Comes” unticked to offer Hot, Iced and Frozen.</div>
     </div>
     <label class="edit-field-label" style="margin-top:16px">Recipe / Components <span style="font-weight:400;text-transform:none;font-size:.75rem;color:var(--muted)">(for specials — leave empty for regular items)</span></label>
     <div id="recipe-rows" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px"></div>
@@ -1416,6 +1547,7 @@ function renderEditorItems(){
     const row=document.createElement("div");row.className="editor-item";
     let meta="";
     if(it.dq&&it.unit)meta+=`<span class="editor-item-meta">${it.dq} ${it.unit}s default</span>`;
+    if(it.on)meta+=`<span class="editor-item-meta" style="color:#84c225">★ on the new order screen${Array.isArray(it.temps)&&it.temps.length?" · "+it.temps.join("/"):""}</span>`;
     if(it.recipe&&it.recipe.length)meta+=`<span class="editor-item-meta" style="color:var(--gold)">recipe: ${it.recipe.map(r=>r.qty+(r.unit?r.unit[0]:"")+r.n).join(", ")}</span>`;
     row.innerHTML=`<div style="flex:1;min-width:0"><span class="editor-item-name">${esc(it.n)}</span>${meta}</div><button class="edit-item-btn" onclick="openEditItem(${idx})">&#9999;&#65039; Edit</button><button class="del-item-btn" onclick="deleteItem(${idx})">Remove</button>`;
     list.appendChild(row);
@@ -1508,6 +1640,7 @@ function saveEditItem(){
   const recipe=getRRs().filter(r=>r.n);
   if(!name){alert("Item name is required");return;}
   const item={n:name};
+  try{nmEditRead(item,mi(MENU[editorCat][editIdx]));}catch(e){}
   if(dq>1||unit){item.dq=dq;if(unit)item.unit=unit;}
   if(recipe.length)item.recipe=recipe;
   MENU[editorCat][editIdx]=item;
@@ -1956,6 +2089,276 @@ function plRecipeHint(r){
   return per==null ? "counted per use" : "";
 }
 
+</script>
+<script>
+// ── delcMUG new order screen ────────────────────────────────────────────────
+// Turned on per iPad (saved in this browser only). The classic screen is left
+// exactly as it was; both save orders to the same mug_orders table, so History
+// and Close Out work the same either way. New-screen orders tag each item with
+// g (drink number), t (hot/iced/frozen), d (the drink), f (flavor), x (extra),
+// sp (special); the classic screen ignores those fields.
+const NM_KEY="delcmug_new_screen";
+const NM_CUPLID_DEF={hot:{cup:"x67hle8",lid:"pto4onl"},cold:{cup:"x1ujgdm",lid:"rl5ctwe"}};
+let NM_CUPLID=JSON.parse(JSON.stringify(NM_CUPLID_DEF));
+const NM_TEMPS=[["hot","HOT","Coffee, lattes, cocoa"],["iced","ICED","Over ice"],["frozen","FROZEN","Blended frappes"],["special","SPECIALS","This month’s drinks"]];
+const NM_ICON={
+  hot:['#fbe9f3','#B83280','<path d="M5 10h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-.8 1 .8 2 0 3M11 3c-.8 1 .8 2 0 3M14 3c-.8 1 .8 2 0 3"/>'],
+  iced:['#e7f0fd','#2F80ED','<path d="M6 4h12l-1.6 15.2A2 2 0 0 1 14.4 21H9.6a2 2 0 0 1-2-1.8z"/><rect x="8.5" y="8" width="3.2" height="3.2" rx=".6"/><rect x="12.4" y="11" width="3.2" height="3.2" rx=".6"/><path d="M14 4l2-2"/>'],
+  frozen:['#e3f3f4','#0e7c86','<path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/><path d="M9.5 3.5L12 5l2.5-1.5M9.5 20.5L12 19l2.5 1.5"/>'],
+  special:['#fbe9f3','#B83280','<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>']
+};
+let nm={temp:null,drink:null,spTemp:null,flavors:[],extras:[],ticket:[],name:"",type:"Member",tab:"order",lists:{}};
+
+function nmOn(){try{return localStorage.getItem(NM_KEY)==="1";}catch(e){return false;}}
+function nmCat(word){return Object.keys(MENU||{}).find(k=>k.includes(word))||"";}
+function nmItems(word){const c=nmCat(word);return c?(MENU[c]||[]).map(mi).filter(it=>it&&it.n&&!it.special).map(it=>({it,cat:c})):[];}
+function nmKind(it){return it.kind||(/\(flvr\)/i.test(it.n)?"flavor":"drink");}
+function nmTempsOf(it){const t=(Array.isArray(it.temps)&&it.temps.length)?it.temps:["Hot","Iced","Frozen"];return t;}
+function nmSpecials(kind){
+  const all=nmItems("Special").filter(x=>nmKind(x.it)===kind);
+  const on=all.filter(x=>x.it.on);
+  const anyOn=nmItems("Special").some(x=>x.it.on);
+  return {list:anyOn?on:(kind==="drink"?all:[]),fallback:!anyOn};
+}
+
+// cups & lids — depleted through the drink's recipe, never printed
+function nmCupLidIds(){return [NM_CUPLID.hot.cup,NM_CUPLID.hot.lid,NM_CUPLID.cold.cup,NM_CUPLID.cold.lid].filter(Boolean);}
+function nmIsCupLid(r){return !!r&&(r.np||nmCupLidIds().includes(r.inv)||/^(hc|hl|cc|cs|sl|cups?|lids?|hot cups?|hot lids?|cold cups?|cold lids?)$/i.test(String(r.n||"").trim()));}
+function nmWithCupLid(item,temp){
+  const set=temp==="hot"?NM_CUPLID.hot:NM_CUPLID.cold;
+  const rec=Array.isArray(item.recipe)?item.recipe:[];
+  const has=id=>rec.some(r=>r&&r.inv===id);
+  const add=[];
+  if(set.cup&&!has(set.cup))add.push({n:"Cup",qty:1,unit:"each",inv:set.cup,np:true});
+  if(set.lid&&!has(set.lid))add.push({n:"Lid",qty:1,unit:"each",inv:set.lid,np:true});
+  if(add.length)item.recipe=rec.concat(add);
+  return item;
+}
+async function nmLoadCupLid(){
+  try{const {data}=await _sb.from("mug_settings").select("value").eq("key","cup_lid").maybeSingle();
+    if(data&&data.value){const v=JSON.parse(data.value);if(v&&v.hot&&v.cold)NM_CUPLID=v;}}catch(e){}
+}
+
+// same shape the classic screen saves, so Close Out and History read it the same way
+function nmFromMenu(it,cat){
+  if(it.recipe&&it.recipe.length)return {name:it.n,qty:1,cat,recipe:it.recipe.map(r=>Object.assign({},r))};
+  return {name:it.n,qty:it.dq||1,unit:it.unit||null,cat};
+}
+function nmUnitWord(q,u){u=String(u||"").trim();if(/^p(ump)?s?$/i.test(u))return (+q===1)?"pump":"pumps";return u;}
+function nmQtyTxt(q,u,html){
+  const n=+q||0;u=String(u||"").trim();
+  if(!u)return n>1?(html?`<b>${n}×</b> `:`${n}× `):"";
+  const num=plFmt(n);return (html?`<b>${num}</b>`:num)+" "+esc(nmUnitWord(n,u))+" ";
+}
+function nmRecipeLines(rec,html){return (rec||[]).filter(r=>r&&r.n&&!nmIsCupLid(r)).map(r=>nmQtyTxt(r.qty,r.unit,html)+esc(String(r.n).trim()));}
+function nmFlavorLine(i,html){
+  const rec=(i.recipe||[]).filter(r=>r&&r.n&&!nmIsCupLid(r));
+  if(!rec.length)return (i.unit?nmQtyTxt(i.qty,i.unit,html):"")+esc(i.name);
+  if(rec.length===1)return nmQtyTxt((+rec[0].qty||1)*(+i.qty||1),rec[0].unit,html)+esc(i.name);
+  return (html?`<b>${esc(i.name)}:</b> `:esc(i.name)+": ")+rec.map(r=>nmQtyTxt(r.qty,r.unit,html)+esc(String(r.n).trim())).join(" · ");
+}
+function nmPumpText(it){
+  const rec=(it.recipe||[]).filter(r=>r&&r.n&&!nmIsCupLid(r));
+  if(!rec.length)return it.dq&&it.unit?`${it.dq} ${nmUnitWord(it.dq,it.unit)}`:"";
+  if(rec.length===1)return `${plFmt(+rec[0].qty||1)} ${nmUnitWord(rec[0].qty,rec[0].unit)}`;
+  return "recipe";
+}
+
+// ── switch ──
+function nmSet(v){try{v?localStorage.setItem(NM_KEY,"1"):localStorage.removeItem(NM_KEY);}catch(e){} nmApply(true);}
+function nmApply(userAction){
+  const on=nmOn();
+  document.body.classList.toggle("nm-on",on);
+  if(on){["new-order-popup","drink-popup","celebrate"].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display="none";});if(typeof celTimeout!=="undefined"&&celTimeout)clearTimeout(celTimeout);nmTab("order");}
+  else{
+    const old=document.querySelectorAll(".app>.header .nav-tab");
+    if(old[0])showView("pos",old[0]);
+    if(userAction&&_loggedIn)_nmOldShowNO();
+  }
+}
+function nmTab(t){
+  nm.tab=t;
+  const map={order:["nmorder",0],history:["history",1],editor:["editor",2],closeout:["closeout",3]};
+  const old=document.querySelectorAll(".app>.header .nav-tab");
+  const m=map[t];showView(m[0],old[m[1]]||old[0]);
+  if(t==="closeout")renderCloseout();
+  document.querySelectorAll(".nm-tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  if(t==="order")nmRender();
+}
+
+// ── order screen ──
+function nmPickTemp(t){nm.temp=t;nm.drink=null;nm.spTemp=null;nm.flavors=[];nm.extras=[];nmRender();}
+function nmPickDrink(i){const x=nm.lists.drinks[i];if(!x)return;
+  if(nm.drink&&nm.drink.it.n===x.it.n&&nm.drink.cat===x.cat)return;
+  nm.drink=x;nm.flavors=[];nm.extras=[];
+  if(nm.temp==="special"){const ts=nmTempsOf(x.it);nm.spTemp=ts.length===1?ts[0]:null;}
+  nmRender();}
+function nmPickSpTemp(i,t){const x=nm.lists.drinks[i];if(!x)return;if(!nm.drink||nm.drink.it.n!==x.it.n){nm.drink=x;nm.flavors=[];nm.extras=[];}nm.spTemp=t;nmRender();}
+function nmToggle(kind,i){
+  const x=nm.lists[kind][i];if(!x)return;const arr=nm[kind];
+  const k=arr.findIndex(y=>y.it.n===x.it.n&&y.cat===x.cat);
+  if(k>=0)arr.splice(k,1);else arr.push(x);nmRender();
+}
+function nmBuildGroup(){
+  const s=nm;if(!s.drink)return null;
+  const isSp=s.temp==="special";if(isSp&&!s.spTemp)return null;
+  const temp=isSp?String(s.spTemp).toLowerCase():s.temp;
+  const d=nmFromMenu(s.drink.it,s.drink.cat);if(!d.recipe){d.qty=1;d.unit=null;}
+  d.d=1;d.t=temp;if(isSp)d.sp=1;
+  nmWithCupLid(d,temp);
+  const fl=s.flavors.map(f=>Object.assign(nmFromMenu(f.it,f.cat),{f:1}));
+  const ex=s.extras.map(e=>Object.assign(nmFromMenu(e.it,e.cat),{x:1}));
+  return {items:[d].concat(fl,ex)};
+}
+function nmAdd(){const g=nmBuildGroup();if(!g)return;nm.ticket.push(g);nm.temp=null;nm.drink=null;nm.spTemp=null;nm.flavors=[];nm.extras=[];nmRender();}
+function nmRemove(k){nm.ticket.splice(k,1);nmRender();}
+function nmSetType(t){nm.type=t;nmRender();}
+function nmClear(){nm.ticket=[];nm.temp=null;nm.drink=null;nm.spTemp=null;nm.flavors=[];nm.extras=[];nm.name="";nm.type="Member";nmRender();}
+function nmComplete(print){
+  const cur=nmBuildGroup();if(cur)nm.ticket.push(cur);
+  if(!nm.ticket.length)return;
+  const items=[];nm.ticket.forEach((t,k)=>t.items.forEach(i=>{i.g=k+1;items.push(i);}));
+  const num=loadNextNum(),now=new Date();
+  const order={num,type:nm.type,customer:(nm.name||"").trim(),date:todayStr(),time:now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),items,drinkCount:items.filter(i=>i.d).length};
+  _ordersCache.push(order);lastOrder=order;saveNextNum(num+1);_sbSaveOrder(order);
+  try{updateOrderNumBadge();}catch(e){} updateHeaderStats();
+  nmClear();
+  nmToast(`Order #${order.num}${order.customer?" · "+order.customer:""} ${print?"sent to the printer":"complete"}`);
+  if(print)setTimeout(()=>nmPrintLabels(order),150);
+}
+let _nmToastT=null;
+function nmToast(msg){let el=document.getElementById("nm-toast");if(!el){el=document.createElement("div");el.id="nm-toast";el.className="nm-toast";document.body.appendChild(el);}
+  el.textContent=msg;el.style.display="block";clearTimeout(_nmToastT);_nmToastT=setTimeout(()=>{el.style.display="none";},2600);}
+
+function nmGroupTitle(items){
+  const d=items.find(i=>i.d)||items[0];if(!d)return "";
+  return `<span class="nm-tag">${esc(String(d.t||"").toUpperCase())}</span>${esc(d.name)}${d.sp?" ★":""}`;
+}
+function nmGroupSub(items){
+  const parts=[];items.forEach(i=>{if(i.f)parts.push(nmFlavorLine(i,false));else if(i.x)parts.push(esc(i.name));});
+  return parts.join(" · ")||"No flavors or extras";
+}
+function nmTile(t){const [k,title,sub]=t,[bg,st,path]=NM_ICON[k];
+  return `<button type="button" class="nm-tile${nm.temp===k?" on":""}" onclick="nmPickTemp('${k}')"><span class="nm-ic" style="background:${bg}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="${st}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span><span><span class="nm-tt">${title}</span><span class="nm-ts">${sub}</span></span></button>`;}
+function nmRender(){
+  const main=document.getElementById("nm-main"),tk=document.getElementById("nm-ticket");
+  if(!main||!tk||typeof MENU==="undefined")return;
+  const s=nm,isSp=s.temp==="special";let h="";
+  h+=`<section aria-label="Step 1"><div class="nm-step">1 · Hot, iced, frozen or a special?</div><div class="nm-tiles">${NM_TEMPS.map(nmTile).join("")}</div></section>`;
+  nm.lists={drinks:[],flavors:[],extras:[]};
+  if(s.temp&&!isSp){
+    const word={hot:"Hot",iced:"Iced",frozen:"Frozen"}[s.temp];
+    const ds=nmItems(word);nm.lists.drinks=ds;
+    h+=`<section aria-label="Step 2"><div class="nm-step">2 · Pick the ${s.temp} drink</div>${ds.length?`<div class="nm-grid">${ds.map((x,i)=>`<button type="button" class="nm-drink${s.drink&&s.drink.it.n===x.it.n&&s.drink.cat===x.cat?" on":""}" onclick="nmPickDrink(${i})">${esc(x.it.n)}</button>`).join("")}</div>`:`<div class="nm-hint">No ${s.temp} drinks on the Menu yet.</div>`}</section>`;
+  }
+  if(isSp){
+    const sp=nmSpecials("drink");nm.lists.drinks=sp.list;
+    h+=`<section aria-label="Step 2"><div class="nm-step">2 · Pick a special<small>The recipe comes from the Menu and prints on the label</small></div>`;
+    if(sp.fallback)h+=`<div class="nm-hint" style="margin-bottom:10px">No specials are turned on yet, so all of them are showing. In <b>Menu → Specials → Edit</b>, tick “On the new order screen” for this month’s drinks.</div>`;
+    h+=sp.list.length?`<div class="nm-sps">${sp.list.map((x,i)=>{const sel=s.drink&&s.drink.it.n===x.it.n;const rl=nmRecipeLines(x.it.recipe,false);
+      return `<div class="nm-sp${sel?" on":""}"><button type="button" class="nm-spn" onclick="nmPickDrink(${i})"><b>${esc(x.it.n)}</b><span>${rl.length?rl.join(" · "):"No recipe in the Menu yet"}</span></button><div class="nm-spts">${nmTempsOf(x.it).map(t=>`<button type="button" class="nm-spt${sel&&s.spTemp===t?" on":""}" onclick="nmPickSpTemp(${i},'${t}')">${t}</button>`).join("")}</div></div>`;}).join("")}</div>`:`<div class="nm-hint">No specials on the Menu.</div>`;
+    h+=`</section>`;
+  }
+  if(s.drink&&!isSp){
+    const stars=nmSpecials("flavor").list,fls=stars.concat(nmItems("Flavor"));nm.lists.flavors=fls;
+    h+=`<section aria-label="Step 3"><div class="nm-step">3 · Flavors<small>Tap to add, tap again to remove · pumps are set in the Menu</small></div><div class="nm-fgrid">${fls.map((x,i)=>{const on=s.flavors.some(y=>y.it.n===x.it.n&&y.cat===x.cat);const star=x.cat===nmCat("Special");const p=star?nmRecipeLines(x.it.recipe,false).length+" syrups":nmPumpText(x.it);
+      return `<button type="button" class="nm-fl${on?" on":""}${star?" star":""}" onclick="nmToggle('flavors',${i})">${star?"★ ":""}${esc(x.it.n)}${p?`<i>${esc(p)}</i>`:""}</button>`;}).join("")}</div></section>`;
+  }
+  if(s.drink){
+    const exs=nmItems("Extra");nm.lists.extras=exs;
+    if(exs.length)h+=`<section aria-label="Extras"><div class="nm-step">${isSp?"3":"4"} · Extras</div><div class="nm-exs">${exs.map((x,i)=>`<button type="button" class="nm-ex${s.extras.some(y=>y.it.n===x.it.n)?" on":""}" onclick="nmToggle('extras',${i})">${esc(x.it.n)}</button>`).join("")}</div></section>`;
+    const g=nmBuildGroup();
+    const title=isSp?`${esc(s.drink.it.n)}${s.spTemp?" ("+esc(s.spTemp)+")":""} ★`:`${esc(s.drink.it.n)}`;
+    const sub=g?(nmRecipeLines(g.items[0].recipe,false).concat(g.items.slice(1).map(i=>i.f?nmFlavorLine(i,false):"+ "+esc(i.name))).join(" · ")||"Nothing to add"):"Pick Hot, Iced or Frozen on the card";
+    h+=`<div class="nm-bar"><div class="w"><b>${title}</b><span>${sub}</span></div><button type="button" class="nm-pri" ${g?"":"disabled"} onclick="nmAdd()">Add to order</button></div>`;
+  }else h+=`<div style="height:16px;flex:none"></div>`;
+  main.innerHTML=h;
+
+  const n=nm.ticket.length+(nmBuildGroup()?1:0);
+  tk.innerHTML=`<div class="nm-th"><h2>Order <span>#${loadNextNum()}</span></h2>
+    <input class="nm-name" id="nm-name" type="text" placeholder="Name for the label (optional)" autocomplete="off" autocorrect="off" value="${esc(nm.name).replace(/"/g,"&quot;")}" oninput="nm.name=this.value">
+    <div class="nm-pills">${[["Member","Member"],["Guest","Guest"],["ToGo","To go"]].map(([k,l])=>`<button type="button" class="nm-pill${nm.type===k?" on":""}" onclick="nmSetType('${k}')">${l}</button>`).join("")}</div></div>
+    <div class="nm-items">${nm.ticket.length?nm.ticket.map((t,k)=>`<div class="nm-it"><div class="w"><b>${nmGroupTitle(t.items)}</b><span>${nmGroupSub(t.items)}</span></div><button type="button" class="nm-x" aria-label="Remove" onclick="nmRemove(${k})">✕</button></div>`).join(""):`<div class="nm-empty">${s.drink?"Tap “Add to order”, or print now — the drink you’re building is included.":"Pick Hot, Iced, Frozen or Specials to start."}</div>`}</div>
+    <div class="nm-tf"><button type="button" class="nm-pri" ${n?"":"disabled"} onclick="nmComplete(true)">Print label${n>1?"s":""} &amp; complete</button>
+    <div class="row"><button type="button" class="nm-sec" ${n?"":"disabled"} onclick="nmComplete(false)">No label — complete</button><button type="button" class="nm-sec" onclick="nmClear()">Clear</button></div></div>`;
+}
+
+// ── label (DYMO 30857, one per drink) ──
+function nmLabelPages(order){
+  const items=order.items||[];
+  const gs=[...new Set(items.filter(i=>i&&i.g).map(i=>i.g))].sort((a,b)=>a-b);
+  return gs.map((g,k)=>{
+    const grp=items.filter(i=>i.g===g),d=grp.find(i=>i.d)||grp[0];
+    const lines=nmRecipeLines(d.recipe,true);
+    grp.forEach(i=>{if(i===d)return;if(i.x)lines.push("+ "+esc(i.name));else lines.push(nmFlavorLine(i,true));});
+    const dens=lines.length<=4?"":lines.length<=6?" nml-s":" nml-xs";
+    return `<div class="nml${dens}"><div class="nml-main"><div class="nml-left">
+      ${order.customer?`<div class="nml-name">${esc(order.customer)}</div>`:""}
+      <div class="nml-drink">${d.t?`<span class="nml-tag">${esc(String(d.t).toUpperCase())}</span>`:""}<span>${esc(d.name)}</span>${d.sp?`<span class="nml-sp">★ SPECIAL</span>`:""}</div>
+      <div class="nml-lines">${lines.map(l=>`<div>${l}</div>`).join("")}</div>
+    </div><img class="nml-logo" src="${LOGO_PRINT}" alt=""></div>
+    <div class="nml-foot"><span><b>#${order.num}</b> · Drink ${k+1} of ${gs.length}</span><span>${fmtDate(order.date)} · ${esc(order.time)}</span></div></div>`;
+  }).join("");
+}
+function nmPrintLabels(order){
+  const box=document.getElementById("nm-print");if(!box)return;
+  box.innerHTML=nmLabelPages(order);
+  document.documentElement.classList.add("nm-printing");
+  const done=()=>{document.documentElement.classList.remove("nm-printing");window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>window.print(),80);
+}
+
+// ── Menu editor: specials fields ──
+function nmEditFill(it){
+  const box=document.getElementById("ei-sp");if(!box)return;
+  const isSp=!!(editorCat&&editorCat.includes("Special"));box.style.display=isSp?"block":"none";if(!isSp)return;
+  document.getElementById("ei-on").checked=!!it.on;
+  const ts=Array.isArray(it.temps)?it.temps:[];
+  ["Hot","Iced","Frozen"].forEach(t=>{document.getElementById("ei-t-"+t).checked=ts.includes(t);});
+  document.getElementById("ei-kind").value=nmKind(it);
+}
+function nmEditRead(item,prev){
+  ["on","temps","kind","special"].forEach(k=>{if(prev&&prev[k]!=null)item[k]=prev[k];});
+  const box=document.getElementById("ei-sp");
+  if(!box||box.style.display==="none")return;
+  if(document.getElementById("ei-on").checked)item.on=true;else delete item.on;
+  const ts=["Hot","Iced","Frozen"].filter(t=>document.getElementById("ei-t-"+t).checked);
+  if(ts.length)item.temps=ts;else delete item.temps;
+  item.kind=document.getElementById("ei-kind").value||"drink";
+}
+
+// ── hooks into the classic app ──
+const _nmOldShowNO=showNewOrderPopup;
+showNewOrderPopup=function(){if(nmOn()){nmRender();return;}return _nmOldShowNO();};
+const _nmOldPrintLabel=printLabel;
+printLabel=function(o){if(o&&(o.items||[]).some(i=>i&&i.g))return nmPrintLabels(o);document.documentElement.classList.remove("nm-printing");return _nmOldPrintLabel(o);};
+const _nmOldStats=updateHeaderStats;
+updateHeaderStats=function(){_nmOldStats();try{const o=loadOrders().filter(x=>x.date===todayStr());
+  document.getElementById("nm-st-d").textContent=o.reduce((s,x)=>s+(x.drinkCount||0),0);
+  document.getElementById("nm-st-o").textContent=o.length;}catch(e){}};
+const _nmOldOpenEdit=openEditItem;
+openEditItem=function(idx){_nmOldOpenEdit(idx);try{nmEditFill(mi(MENU[editorCat][idx]));}catch(e){}};
+
+(function nmInit(){
+  const app=document.getElementById("app");if(!app)return;
+  const head=document.createElement("div");head.id="nm-head";head.className="nm";
+  head.innerHTML=`<div class="nm-word">delc<span>MUG</span></div>
+    <nav class="nm-tabs" aria-label="Sections">${[["order","Order"],["history","History"],["editor","Menu"],["closeout","Close Out"]].map(([t,l])=>`<button type="button" class="nm-tab${t==="order"?" on":""}" data-t="${t}" onclick="nmTab('${t}')">${l}</button>`).join("")}</nav>
+    <div class="nm-stats"><div><b id="nm-st-d">0</b><span>drinks today</span></div><div><b id="nm-st-o">0</b><span>orders</span></div></div>
+    <button type="button" class="nm-hbtn" onclick="nmSet(false)" title="Go back to the classic order screen on this iPad">Classic screen</button>
+    <a class="nm-hbtn" href="https://delcdata.github.io/DELCAppsHub/">Apps</a>`;
+  app.insertBefore(head,app.firstChild);
+  const v=document.createElement("div");v.className="view nm";v.id="view-nmorder";
+  v.innerHTML=`<div class="nm-wrap"><main class="nm-main" id="nm-main"></main><aside class="nm-ticket" id="nm-ticket" aria-label="This order"></aside></div>`;
+  const pos=document.getElementById("view-pos");pos.parentNode.insertBefore(v,pos.nextSibling);
+  const tabs=document.querySelector(".app>.header .nav-tabs");
+  if(tabs){const b=document.createElement("button");b.type="button";b.className="nm-try";b.textContent="✨ Try the new screen";b.title="Switch this iPad to the new delcMUG order screen";b.onclick=()=>nmSet(true);tabs.parentNode.insertBefore(b,tabs.nextSibling);}
+  const pr=document.createElement("div");pr.id="nm-print";document.body.appendChild(pr);
+  nmLoadCupLid();
+  if(nmOn()){document.body.classList.add("nm-on");nmTab("order");}
+  updateHeaderStats();
+})();
 </script>
 </body>
 </html>
